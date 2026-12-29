@@ -141,6 +141,330 @@
   }
 
   /* ------------------------------------------------------------------------
+     SCROLL & CLICK GLASSY FOLDER SHOWCASE (Selected Work on Home)
+     Reference-inspired sticky vertical folder deck + right-hand glass pill rail
+     ------------------------------------------------------------------------ */
+  function renderSelectedWorkShowcase(mountId) {
+    const mount = document.getElementById(mountId);
+    if (!mount) return;
+    const projects = DATA.projects || [];
+    const total = String(projects.length).padStart(2, "0");
+    if (!projects.length) return;
+
+    function folderCardMarkup(proj, idx, isMobile) {
+      const href = `project.html?slug=${encodeURIComponent(proj.slug)}`;
+      const topLabel = proj.category || proj.domain || "Case Study";
+      const subLabel = `${proj.company} · ${proj.index}`;
+      const isWide = proj.layout === "panoramic";
+      return `
+        <a href="${href}" class="sw-sq-card ${isMobile ? "is-mobile-card" : ""} ${isWide ? "is-wide-img" : ""}" data-sw-card="${idx}" aria-label="Open ${esc(proj.title)} case study" aria-hidden="${!isMobile && idx !== 0 ? "true" : "false"}">
+          <div class="sw-sq-inner">
+            ${isWide ? `<img class="sw-sq-bg" src="${esc(proj.thumbnail)}" alt="" aria-hidden="true" loading="${idx < 2 ? "eager" : "lazy"}" />` : ""}
+            <img class="sw-sq-img" src="${esc(proj.thumbnail)}" alt="${esc(proj.thumbnailAlt || proj.title)}" loading="${idx < 2 ? "eager" : "lazy"}" />
+            <div class="sw-sq-scrim" aria-hidden="true"></div>
+            <span class="sw-sq-top">${esc(topLabel)}</span>
+            <div class="sw-sq-bottom">
+              <h3 class="sw-sq-title">${esc(proj.title)}</h3>
+              <span class="sw-sq-sub">${esc(subLabel)}</span>
+            </div>
+          </div>
+        </a>
+      `;
+    }
+
+    mount.innerHTML = `
+      <!-- Desktop Sticky Scroll + Click Interactive Split -->
+      <div class="sw-showcase-scroll" id="sw-scroll-wrap" style="--sw-count:${projects.length};">
+        <div class="sw-showcase-sticky">
+          <div class="sw-glow-orb is-blue" aria-hidden="true"></div>
+          <div class="sw-glow-orb is-ivory" aria-hidden="true"></div>
+          <div class="sw-layout container">
+            <!-- Left Glass Folder Card Deck -->
+            <div class="sw-stage" aria-live="polite">
+              <div class="sw-deck" id="sw-deck">
+                ${projects.map((proj, i) => folderCardMarkup(proj, i, false)).join("")}
+              </div>
+            </div>
+
+            <!-- Right Heading + Interactive Glass Pill Rail -->
+            <aside class="sw-rail">
+              <div class="sw-rail-head">
+                <h2 class="sw-heading" id="selected-work-heading">Selected <span class="dim">work</span></h2>
+                <p class="sw-sub">Seven products across SaaS, AI, travel &amp; HR.</p>
+                <span class="sw-hint">Scroll · or click a project</span>
+              </div>
+
+              <div class="sw-nav-list" id="sw-wheel" role="tablist" aria-label="Selected projects">
+                ${projects
+                  .map((proj, i) => {
+                    const href = `project.html?slug=${encodeURIComponent(proj.slug)}`;
+                    return `
+                      <div class="sw-nav-item ${i === 0 ? "is-active" : ""}" data-sw-nav="${i}" role="tab" aria-selected="${i === 0}" tabindex="${i === 0 ? "0" : "-1"}">
+                        <span class="sw-nav-icon is-arrow" aria-hidden="true">←</span>
+                        <span class="sw-nav-icon is-check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-6.5"/></svg></span>
+                        <span class="sw-nav-icon is-bookmark" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 2.5h7.6v11L8 10.6 4.2 13.5v-11z"/></svg></span>
+                        <span class="sw-nav-title">${esc(proj.title)}</span>
+                        <a href="${href}" class="sw-nav-read" tabindex="${i === 0 ? "0" : "-1"}" aria-label="Read ${esc(proj.title)} case study">Read case</a>
+                      </div>
+                    `;
+                  })
+                  .join("")}
+              </div>
+
+              <div class="sw-rail-foot">
+                <span class="sw-counter" id="sw-counter">01 / ${total}</span>
+                <a href="work.html" class="sw-view-all">View all works (${total}) ${ICONS.arrowUpRight}</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tablet / Mobile Non-Sticky Tap Carousel -->
+      <div class="sw-mobile container">
+        <div class="sw-mobile-head">
+          <h2 class="sw-heading">Selected <span class="dim">work</span></h2>
+          <p class="sw-sub">Tap a project to explore each case study.</p>
+        </div>
+
+        <div class="sw-mobile-tabs" role="tablist" aria-label="Projects">
+          ${projects
+            .map(
+              (proj, i) => `
+              <button type="button" class="sw-mobile-pill ${i === 0 ? "is-active" : ""}" data-sw-mob-tab="${i}" role="tab" aria-selected="${i === 0}">
+                <span>${esc(proj.index)}</span>
+                <span>${esc(proj.title.split(" (")[0])}</span>
+              </button>
+            `
+            )
+            .join("")}
+        </div>
+
+        <div class="sw-mobile-stage" id="sw-mobile-stage">
+          ${folderCardMarkup(projects[0], 0, true)}
+        </div>
+
+        <div class="sw-mobile-controls">
+          <div class="sw-mob-btns">
+            <button type="button" class="sw-mob-nav-btn" id="sw-mob-prev" aria-label="Previous project">← Prev</button>
+            <span class="sw-counter" id="sw-mob-counter">01 / ${total}</span>
+            <button type="button" class="sw-mob-nav-btn" id="sw-mob-next" aria-label="Next project">Next →</button>
+          </div>
+          <a href="work.html" class="sw-view-all">View all works (${total}) ${ICONS.arrowUpRight}</a>
+        </div>
+      </div>
+    `;
+
+    // Desktop state + natural scroll & click sync
+    const scrollWrap = document.getElementById("sw-scroll-wrap");
+    const cards = Array.from(mount.querySelectorAll("[data-sw-card]"));
+    const navItems = Array.from(mount.querySelectorAll("[data-sw-nav]"));
+    const counterEl = document.getElementById("sw-counter");
+
+    let activeIdx = 0;
+    let isProgrammatic = false;
+    let scrollTimer = null;
+
+    function applyDesktopState(idx) {
+      const clamped = Math.max(0, Math.min(projects.length - 1, idx));
+      activeIdx = clamped;
+      const cardGap = window.innerHeight < 760 ? 310 : 350;
+
+      cards.forEach((card, i) => {
+        const delta = i - clamped;
+        const abs = Math.abs(delta);
+        card.classList.toggle("is-active", delta === 0);
+        card.classList.toggle("is-adjacent", abs === 1);
+        card.setAttribute("aria-hidden", delta === 0 ? "false" : "true");
+
+        let y = delta * cardGap;
+        let scale = 1;
+        let opacity = 1;
+        let blur = 0;
+        let z = 10;
+
+        if (abs === 1) {
+          y = delta * (cardGap + 12);
+          scale = 0.80;
+          opacity = 0.34;
+          blur = 1.6;
+          z = 4;
+        } else if (abs >= 2) {
+          y = Math.sign(delta) * (cardGap * 1.72);
+          scale = 0.68;
+          opacity = 0;
+          blur = 3;
+          z = 1;
+        }
+
+        card.style.transform = `translate3d(0, ${y}px, 0) scale(${scale})`;
+        card.style.opacity = String(opacity);
+        card.style.filter = blur ? `blur(${blur}px)` : "none";
+        card.style.zIndex = String(z);
+        card.style.pointerEvents = abs <= 1 ? "auto" : "none";
+      });
+
+      navItems.forEach((item, i) => {
+        const delta = i - clamped;
+        const abs = Math.abs(delta);
+        const sign = delta < 0 ? -1 : 1;
+        const isAct = delta === 0;
+        const isPassed = delta < 0;
+        const isUpcoming = delta > 0;
+
+        item.classList.toggle("is-active", isAct);
+        item.classList.toggle("is-passed", isPassed);
+        item.classList.toggle("is-upcoming", isUpcoming);
+        item.classList.toggle("is-near", abs === 1);
+        item.setAttribute("aria-selected", String(isAct));
+        item.setAttribute("tabindex", isAct ? "0" : "-1");
+        const link = item.querySelector(".sw-nav-read");
+        if (link) link.setAttribute("tabindex", isAct ? "0" : "-1");
+
+        // Curved vertical scroll-wheel arc matching reference zoomed picker
+        const compact = window.innerWidth < 1200;
+        let wy = 0;
+        let wx = compact ? -28 : -54;
+        let wScale = 1;
+        let wOp = 1;
+        let wBlur = 0;
+        let wz = 10;
+
+        if (abs === 1) {
+          wy = sign * 62;
+          wx = compact ? -4 : -8;
+          wScale = 0.90;
+          wOp = 0.56;
+          wBlur = 0.5;
+          wz = 6;
+        } else if (abs === 2) {
+          wy = sign * 116;
+          wx = compact ? 18 : 26;
+          wScale = 0.80;
+          wOp = 0.24;
+          wBlur = 1.9;
+          wz = 3;
+        } else if (abs >= 3) {
+          wy = sign * 162;
+          wx = compact ? 36 : 52;
+          wScale = 0.70;
+          wOp = 0;
+          wBlur = 3.2;
+          wz = 1;
+        }
+
+        item.style.transform = `translate3d(${wx}px, calc(-50% + ${wy}px), 0) scale(${wScale})`;
+        item.style.opacity = String(wOp);
+        item.style.filter = wBlur ? `blur(${wBlur}px)` : "none";
+        item.style.zIndex = String(wz);
+        item.style.pointerEvents = abs <= 2 ? "auto" : "none";
+      });
+
+      if (counterEl) {
+        counterEl.textContent = `${String(clamped + 1).padStart(2, "0")} / ${total}`;
+      }
+    }
+
+    function jumpToIndex(idx, shouldScroll) {
+      applyDesktopState(idx);
+      if (shouldScroll && scrollWrap && window.innerWidth > 900) {
+        const rect = scrollWrap.getBoundingClientRect();
+        const wrapTop = window.scrollY + rect.top;
+        const maxScroll = Math.max(1, scrollWrap.offsetHeight - window.innerHeight);
+        const ratio = projects.length > 1 ? idx / (projects.length - 1) : 0;
+        const targetY = wrapTop + ratio * maxScroll;
+        isProgrammatic = true;
+        clearTimeout(scrollTimer);
+        window.scrollTo({ top: targetY, behavior: "smooth" });
+        scrollTimer = setTimeout(() => {
+          isProgrammatic = false;
+        }, 700);
+      }
+    }
+
+    navItems.forEach((item, i) => {
+      item.addEventListener("click", (e) => {
+        if (e.target.closest(".sw-nav-read")) return;
+        jumpToIndex(i, true);
+      });
+      item.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowDown" || e.key === "ArrowRight") {
+          e.preventDefault();
+          const next = (i + 1) % projects.length;
+          jumpToIndex(next, true);
+          navItems[next].focus({ preventScroll: true });
+        } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
+          e.preventDefault();
+          const prev = (i - 1 + projects.length) % projects.length;
+          jumpToIndex(prev, true);
+          navItems[prev].focus({ preventScroll: true });
+        } else if (e.key === "Enter" || e.key === " ") {
+          if (i !== activeIdx) {
+            e.preventDefault();
+            jumpToIndex(i, true);
+          }
+        }
+      });
+    });
+
+    // Clicking peeking adjacent folder card jumps directly to it instead of navigating away
+    cards.forEach((card, i) => {
+      card.addEventListener("click", (e) => {
+        if (i !== activeIdx) {
+          e.preventDefault();
+          jumpToIndex(i, true);
+        }
+      });
+    });
+
+    function onScroll() {
+      if (!scrollWrap || window.innerWidth <= 900 || isProgrammatic) return;
+      const rect = scrollWrap.getBoundingClientRect();
+      const maxScroll = Math.max(1, scrollWrap.offsetHeight - window.innerHeight);
+      const scrolled = Math.max(0, Math.min(maxScroll, -rect.top));
+      const progress = scrolled / maxScroll;
+      const nextIdx = Math.min(projects.length - 1, Math.floor(progress * projects.length));
+      if (nextIdx !== activeIdx) applyDesktopState(nextIdx);
+    }
+
+    applyDesktopState(0);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", () => applyDesktopState(activeIdx), { passive: true });
+
+    // Mobile / Tablet tap switcher
+    const mobTabs = Array.from(mount.querySelectorAll("[data-sw-mob-tab]"));
+    const mobStage = document.getElementById("sw-mobile-stage");
+    const mobCounter = document.getElementById("sw-mob-counter");
+    const mobPrev = document.getElementById("sw-mob-prev");
+    const mobNext = document.getElementById("sw-mob-next");
+    let mobIdx = 0;
+
+    function setMobileIdx(nextIdx) {
+      mobIdx = (nextIdx + projects.length) % projects.length;
+      mobTabs.forEach((btn, i) => {
+        const isAct = i === mobIdx;
+        btn.classList.toggle("is-active", isAct);
+        btn.setAttribute("aria-selected", String(isAct));
+        if (isAct) {
+          btn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+        }
+      });
+      if (mobStage) {
+        mobStage.classList.add("is-swapping");
+        setTimeout(() => {
+          mobStage.innerHTML = folderCardMarkup(projects[mobIdx], mobIdx, true);
+          mobStage.classList.remove("is-swapping");
+        }, 120);
+      }
+      if (mobCounter) mobCounter.textContent = `${String(mobIdx + 1).padStart(2, "0")} / ${total}`;
+    }
+
+    mobTabs.forEach((btn, i) => btn.addEventListener("click", () => setMobileIdx(i)));
+    if (mobPrev) mobPrev.addEventListener("click", () => setMobileIdx(mobIdx - 1));
+    if (mobNext) mobNext.addEventListener("click", () => setMobileIdx(mobIdx + 1));
+  }
+
+  /* ------------------------------------------------------------------------
      INTERACTIVE SCROLL-DRIVEN EXPERIENCE SHOWCASE (Reference Node Diagram)
      ------------------------------------------------------------------------ */
   function renderExperienceShowcase(mountId) {
@@ -439,22 +763,8 @@
       vennObs.observe(vennMount);
     }
 
-    // 3. Selected Work (all 7 curated projects in asymmetric 2 + 1 + 2 + 2 gallery)
-    const workMount = document.getElementById("home-work-section");
-    if (workMount) {
-      workMount.innerHTML = `
-        <div class="work-header reveal">
-          <h2 class="work-giant-title" id="selected-work-heading">Selected <span class="dim">Work</span></h2>
-          <div class="work-header-right">
-            <p class="work-header-caption">Curated work across SaaS, AI &amp; travel · <span style="white-space:nowrap;">01—${total}</span></p>
-            <a href="work.html" class="pill-btn">View all works (${total})</a>
-          </div>
-        </div>
-        <div class="gallery-grid">
-          ${DATA.projects.map((proj) => window.renderGalleryCard(proj, { allowPanoramic: true })).join("")}
-        </div>
-      `;
-    }
+    // 3. Selected Work — Reference-Inspired Scroll & Click Glassy Folder Showcase
+    renderSelectedWorkShowcase("home-work-section");
 
     // 4. Giant Marquee + Frosted Glass About Bento + 3D Cylindrical Industry Ring + Experience
     const marqueeEl = document.getElementById("home-marquee-track");
@@ -522,7 +832,28 @@
     function update() {
       const list = active === "All" ? DATA.projects : DATA.projects.filter((p) => p.filters.includes(active));
       if (countLabel) countLabel.textContent = `Showing ${list.length} of ${DATA.projects.length} curated projects`;
-      gridMount.innerHTML = list.map((proj) => window.renderGalleryCard(proj, { allowPanoramic: false })).join("");
+      gridMount.innerHTML = list
+        .map((proj, i) => {
+          const href = `project.html?slug=${encodeURIComponent(proj.slug)}`;
+          const topLabel = proj.category || proj.domain || "Case Study";
+          const subLabel = `${proj.company} · ${proj.index}`;
+          const isWide = proj.layout === "panoramic";
+          return `
+            <a href="${href}" class="sw-sq-card is-work-card ${isWide ? "is-wide-img" : ""} reveal" style="transition-delay:${i * 45}ms;" aria-label="Open ${esc(proj.title)} case study">
+              <div class="sw-sq-inner">
+                ${isWide ? `<img class="sw-sq-bg" src="${esc(proj.thumbnail)}" alt="" aria-hidden="true" loading="${i < 3 ? "eager" : "lazy"}" />` : ""}
+                <img class="sw-sq-img" src="${esc(proj.thumbnail)}" alt="${esc(proj.thumbnailAlt || proj.title)}" loading="${i < 3 ? "eager" : "lazy"}" />
+                <div class="sw-sq-scrim" aria-hidden="true"></div>
+                <span class="sw-sq-top">${esc(topLabel)}</span>
+                <div class="sw-sq-bottom">
+                  <h3 class="sw-sq-title">${esc(proj.title)}</h3>
+                  <span class="sw-sq-sub">${esc(subLabel)}</span>
+                </div>
+              </div>
+            </a>
+          `;
+        })
+        .join("");
       gridMount.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-visible"));
       filterMount.querySelectorAll(".filter-pill").forEach((btn) => {
         const isOn = btn.dataset.filter === active;

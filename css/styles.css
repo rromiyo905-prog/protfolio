@@ -766,7 +766,631 @@ body:not([data-page="home"]) main {
   color: rgba(255, 255, 255, 0.65);
 }
 
-/* Full-bleed Thumbnail-Only Gallery Cards (matching reference aesthetic) */
+/* ==========================================================================
+   Selected Work — Scroll & Click Glassy Folder-Tab Card Showcase
+   Inspired by uploaded reference, adapted to #111111 obsidian + soft-azure
+   liquid glass theme (zero borders on floating pills, crisp specular glass)
+   ========================================================================== */
+.work-section.is-showcase {
+  padding-top: 0;
+  padding-bottom: clamp(2rem, 4vw, 4rem);
+  overflow: visible;
+}
+
+.sw-showcase-scroll {
+  position: relative;
+  height: calc(100vh + 6 * 320px);
+}
+
+.sw-showcase-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  min-height: 680px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding-top: 66px;
+}
+
+/* Soft ambient glow orbs behind the frosted glass folder deck */
+.sw-glow-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(95px);
+  z-index: 0;
+}
+
+.sw-glow-orb.is-blue {
+  width: 520px;
+  height: 520px;
+  left: 12%;
+  top: 50%;
+  transform: translateY(-50%);
+  background: radial-gradient(circle, rgba(85, 132, 232, 0.34) 0%, rgba(61, 108, 212, 0.12) 52%, transparent 74%);
+}
+
+.sw-glow-orb.is-ivory {
+  width: 340px;
+  height: 340px;
+  left: 34%;
+  top: 28%;
+  background: radial-gradient(circle, rgba(232, 213, 163, 0.14) 0%, transparent 70%);
+}
+
+.sw-layout {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(300px, 0.82fr);
+  align-items: center;
+  gap: clamp(2.2rem, 5vw, 5.2rem);
+  height: 100%;
+}
+
+/* Left Vertical Glass Folder Deck */
+.sw-stage {
+  position: relative;
+  height: 100%;
+  max-height: 820px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+}
+
+.sw-deck {
+  position: relative;
+  width: 100%;
+  max-width: 412px; /* 30% smaller than previous 590px deck */
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Minimal Compact Square Glass-Bezel Card (inspired by "Black Sea" reference) */
+.sw-sq-card {
+  position: absolute;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  left: 0;
+  border-radius: 38px;
+  padding: 6px;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.22) 0%, rgba(16, 18, 24, 0.92) 42%, rgba(6, 7, 10, 0.98) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.24),
+    0 28px 66px rgba(0, 0, 0, 0.62);
+  transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1), opacity 420ms ease, filter 420ms ease, box-shadow 320ms var(--ease), border-color 320ms var(--ease);
+  will-change: transform, opacity;
+  cursor: pointer;
+}
+
+.sw-sq-card.is-active {
+  border-color: rgba(162, 198, 255, 0.34);
+  box-shadow:
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.32),
+    0 34px 80px rgba(0, 0, 0, 0.68),
+    0 0 46px rgba(85, 132, 232, 0.20);
+}
+
+.sw-sq-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 32px;
+  overflow: hidden;
+  background: #08090c;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sw-sq-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(22px) saturate(1.15) brightness(0.72);
+  transform: scale(1.24);
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.sw-sq-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  z-index: 1;
+  transition: transform 640ms var(--ease);
+}
+
+.sw-sq-card.is-wide-img .sw-sq-img {
+  object-fit: contain;
+  object-position: center 40%;
+}
+
+.sw-sq-card.is-active:hover .sw-sq-img {
+  transform: scale(1.045);
+}
+
+/* Smooth obsidian fade melting bottom of card into pure black like reference */
+.sw-sq-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(6, 7, 10, 0.42) 0%,
+    rgba(6, 7, 10, 0.04) 24%,
+    rgba(6, 7, 10, 0) 44%,
+    rgba(5, 6, 9, 0.72) 72%,
+    rgba(4, 5, 7, 0.96) 94%
+  );
+}
+
+/* Top-centered subtle category label (matching "Memories" in reference) */
+.sw-sq-top {
+  position: relative;
+  z-index: 3;
+  margin-top: 22px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: rgba(244, 248, 255, 0.88);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+  text-align: center;
+  padding-inline: 18px;
+}
+
+/* Bottom-centered bold white title + muted subtitle (matching "Black Sea / June 2025") */
+.sw-sq-bottom {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  padding: 0 24px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.35rem;
+}
+
+.sw-sq-title {
+  font-size: clamp(1.25rem, 1.8vw, 1.56rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.18;
+  color: #FFFFFF;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+}
+
+.sw-sq-sub {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.sw-sq-card.is-mobile-card {
+  position: relative;
+  left: auto;
+  max-width: 318px;
+  margin-inline: auto;
+  transform: none !important;
+  opacity: 1 !important;
+  filter: none !important;
+}
+
+/* Work Archive Page — Centered Compact Square Bezel Grid */
+.work-sq-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 28px;
+  max-width: 1180px;
+  margin-inline: auto;
+}
+
+.sw-sq-card.is-work-card {
+  position: relative;
+  left: auto;
+  width: min(100%, 352px);
+  flex: 0 1 352px;
+  transform: none;
+  opacity: 1;
+  filter: none;
+  cursor: pointer;
+}
+
+.sw-sq-card.is-work-card .sw-sq-title {
+  font-size: clamp(1.16rem, 1.45vw, 1.38rem);
+}
+
+.sw-sq-card.is-work-card .sw-sq-bottom {
+  padding: 0 20px 24px;
+}
+
+.sw-sq-card.is-work-card .sw-sq-top {
+  margin-top: 18px;
+  font-size: 0.74rem;
+}
+
+.sw-sq-card.is-work-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(162, 198, 255, 0.36);
+  box-shadow:
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.32),
+    0 32px 76px rgba(0, 0, 0, 0.68),
+    0 0 38px rgba(85, 132, 232, 0.22);
+}
+
+.sw-sq-card.is-work-card:hover .sw-sq-img {
+  transform: scale(1.045);
+}
+
+@media (max-width: 768px) {
+  .work-sq-grid {
+    gap: 20px;
+  }
+  .sw-sq-card.is-work-card {
+    width: min(100%, 318px);
+    flex-basis: 318px;
+  }
+}
+
+/* Right Heading + 3D Curved Vertical Focus Wheel (Matching Zoomed Reference) */
+.sw-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  text-align: right;
+  height: min(640px, calc(100vh - 140px));
+  gap: 1rem;
+  position: relative;
+}
+
+.sw-rail-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.45rem;
+  z-index: 4;
+}
+
+.sw-heading {
+  font-size: clamp(2.35rem, 3.9vw, 3.55rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+  color: #FFFFFF;
+}
+
+.sw-heading .dim {
+  color: rgba(255, 255, 255, 0.34);
+}
+
+.sw-sub {
+  font-size: 0.96rem;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.sw-hint {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(184, 212, 255, 0.6);
+  margin-top: 0.25rem;
+}
+
+/* Curved Wheel Stage — Active item ALWAYS centered & jutting left */
+.sw-nav-list {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  min-height: 340px;
+  display: block;
+}
+
+.sw-nav-item {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform-origin: right center;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.62rem;
+  padding: 0.58rem 1.15rem;
+  border-radius: 999px;
+  max-width: calc(100% + 72px);
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid transparent;
+  color: rgba(255, 255, 255, 0.62);
+  will-change: transform, opacity, filter;
+  transition:
+    transform 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 420ms ease,
+    filter 420ms ease,
+    background 280ms var(--ease),
+    color 240ms var(--ease),
+    border-color 280ms var(--ease),
+    box-shadow 280ms var(--ease),
+    padding 280ms var(--ease);
+}
+
+/* Subtle ghost frosted capsule on upcoming near item (delta === +1) */
+.sw-nav-item.is-upcoming.is-near {
+  background: rgba(255, 255, 255, 0.045);
+  border-color: rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.sw-nav-item:not(.is-active):hover {
+  color: rgba(255, 255, 255, 0.96);
+  opacity: 0.92 !important;
+  filter: none !important;
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.sw-nav-icon {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sw-nav-icon svg {
+  width: 13px;
+  height: 13px;
+}
+
+.sw-nav-item.is-passed .sw-nav-icon.is-check {
+  display: inline-flex;
+  color: rgba(184, 212, 255, 0.72);
+}
+
+.sw-nav-item.is-upcoming .sw-nav-icon.is-bookmark {
+  display: inline-flex;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.sw-nav-item.is-active .sw-nav-icon.is-arrow {
+  display: inline-flex;
+  font-size: 0.95rem;
+  color: #9CC0FF;
+}
+
+.sw-nav-title {
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: -0.012em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sw-nav-read {
+  display: none;
+  margin-left: 0.55rem;
+  padding: 0.34rem 0.78rem;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  flex-shrink: 0;
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #7AA5F8 0%, #5584E8 55%, #3D6CD4 100%);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.48), 0 4px 12px rgba(85, 132, 232, 0.35);
+  transition: filter 180ms var(--ease);
+}
+
+.sw-nav-read:hover {
+  filter: brightness(1.1);
+}
+
+/* Signature Active Floating Glass Capsule jutting left at center of wheel */
+.sw-nav-item.is-active {
+  padding: 0.68rem 0.68rem 0.68rem 1.25rem;
+  color: #FFFFFF;
+  background: linear-gradient(135deg, rgba(122, 165, 248, 0.22) 0%, rgba(22, 28, 42, 0.90) 50%, rgba(12, 15, 22, 0.96) 100%);
+  backdrop-filter: blur(22px) saturate(170%);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  border: 1px solid rgba(154, 190, 255, 0.34);
+  box-shadow:
+    inset 0 1px 1.2px rgba(255, 255, 255, 0.30),
+    0 16px 38px rgba(0, 0, 0, 0.56),
+    0 0 28px rgba(85, 132, 232, 0.22);
+}
+
+.sw-nav-item.is-active .sw-nav-title {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.sw-nav-item.is-active .sw-nav-read {
+  display: inline-flex;
+  align-items: center;
+}
+
+.sw-rail-foot {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  z-index: 4;
+}
+
+.sw-counter {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+.sw-view-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: rgba(235, 242, 255, 0.84);
+  transition: color 200ms var(--ease);
+}
+
+.sw-view-all svg {
+  width: 13px;
+  height: 13px;
+}
+
+.sw-view-all:hover {
+  color: #9CC0FF;
+}
+
+/* Mobile / Tablet Variant */
+.sw-mobile {
+  display: none;
+  padding-block: clamp(3rem, 7vw, 4.5rem);
+}
+
+.sw-mobile-head {
+  text-align: center;
+  margin-bottom: 1.35rem;
+}
+
+.sw-mobile-tabs {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding: 4px 2px 12px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.sw-mobile-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.sw-mobile-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.52rem 0.92rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.68);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 220ms var(--ease);
+}
+
+.sw-mobile-pill.is-active {
+  color: #FFFFFF;
+  font-weight: 600;
+  background: linear-gradient(135deg, #7AA5F8 0%, #5584E8 55%, #3D6CD4 100%);
+  border-color: transparent;
+  box-shadow: 0 6px 16px rgba(85, 132, 232, 0.34);
+}
+
+.sw-mobile-stage {
+  margin-top: 0.4rem;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.sw-mobile-stage.is-swapping {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.sw-folder-card.is-mobile-card {
+  position: relative;
+  left: auto;
+  transform: none !important;
+  opacity: 1 !important;
+  filter: none !important;
+}
+
+.sw-mobile-controls {
+  margin-top: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.sw-mob-btns {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.sw-mob-nav-btn {
+  padding: 0.52rem 1rem;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+@media (max-width: 1120px) {
+  .sw-layout {
+    grid-template-columns: minmax(0, 1.08fr) minmax(260px, 0.92fr);
+    gap: 2rem;
+  }
+  .sw-card-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.85rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .sw-showcase-scroll {
+    display: none;
+  }
+  .sw-mobile {
+    display: block;
+  }
+  .sw-card-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.95rem;
+    padding: 14px 4px 4px;
+  }
+}
+
+/* Full-bleed Thumbnail-Only Gallery Cards (used on Work archive page) */
 .gallery-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
