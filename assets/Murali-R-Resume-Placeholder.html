@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muralitharan Ramasamy — UI/UX Designer Resume</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #111111;
+      --surface: #161616;
+      --ink: #FFFFFF;
+      --ink-soft: rgba(255, 255, 255, 0.78);
+      --muted: rgba(255, 255, 255, 0.56);
+      --gold: #E8D5A3;
+      --gold-dim: rgba(232, 213, 163, 0.65);
+      --line: rgba(255, 255, 255, 0.12);
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 3vw, 2rem) 4rem;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.75rem;
+    }
+
+    .actions-right {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.6rem 1.15rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.03);
+      color: rgba(255, 255, 255, 0.88);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease;
+    }
+
+    .btn:hover {
+      border-color: rgba(232, 213, 163, 0.55);
+      color: var(--gold);
+      background: rgba(232, 213, 163, 0.06);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #F0E0B6 0%, #DFC68B 100%);
+      border-color: transparent;
+      color: #1A1508;
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      color: #1A1508;
+      background: linear-gradient(135deg, #F6E9C7 0%, #E8D29B 100%);
+    }
+
+    .sheet {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: clamp(2rem, 5vw, 3.75rem);
+    }
+
+    .resume-header {
+      padding-bottom: 1.75rem;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 2.25rem;
+    }
+
+    .resume-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.65rem;
+      display: block;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4.2vw, 2.85rem);
+      font-weight: 600;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+      margin: 0 0 0.55rem;
+      color: #FFFFFF;
+    }
+
+    .role-line {
+      font-size: clamp(0.96rem, 1.35vw, 1.08rem);
+      color: var(--ink-soft);
+      margin: 0 0 1rem;
+      font-weight: 400;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem 0.9rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .meta-row a {
+      text-decoration: none;
+      color: rgba(255, 255, 255, 0.8);
+      border-bottom: 1px solid rgba(232, 213, 163, 0.32);
+      transition: color 160ms ease, border-color 160ms ease;
+    }
+
+    .meta-row a:hover {
+      color: var(--gold);
+      border-bottom-color: var(--gold);
+    }
+
+    .sep {
+      color: rgba(232, 213, 163, 0.45);
+    }
+
+    section {
+      margin-bottom: 2.35rem;
+    }
+
+    section:last-child {
+      margin-bottom: 0;
+    }
+
+    h2 {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin: 0 0 1.25rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .summary-text {
+      margin: 0;
+      font-size: 0.98rem;
+      line-height: 1.72;
+      color: var(--ink-soft);
+      max-width: 68ch;
+    }
+
+    .entry {
+      padding-bottom: 1.5rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .entry:last-child {
+      padding-bottom: 0;
+      margin-bottom: 0;
+      border-bottom: none;
+    }
+
+    .entry-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem 1.25rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.3rem;
+    }
+
+    .entry-title {
+      font-size: 1.08rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: #FFFFFF;
+      margin: 0;
+    }
+
+    .entry-role {
+      font-weight: 400;
+      color: var(--gold-dim);
+    }
+
+    .entry-date {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .entry-sub {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin: 0.15rem 0 0;
+    }
+
+    .entry-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.45);
+      margin: 0.65rem 0 0.4rem;
+    }
+
+    .bullet-list {
+      margin: 0.25rem 0 0;
+      padding-left: 1.15rem;
+      color: var(--ink-soft);
+      font-size: 0.94rem;
+      line-height: 1.68;
+    }
+
+    .bullet-list li {
+      margin-bottom: 0.18rem;
+    }
+
+    .skill-group {
+      margin-bottom: 1.15rem;
+      padding-bottom: 1.05rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .skill-group:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .skill-group-title {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: #FFFFFF;
+      margin: 0 0 0.28rem;
+    }
+
+    .skill-group-items {
+      margin: 0;
+      font-size: 0.93rem;
+      line-height: 1.65;
+      color: var(--ink-soft);
+    }
+
+    .ats-note {
+      margin-top: 1.25rem;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 640px) {
+      .entry-head {
+        flex-direction: column;
+        gap: 0.2rem;
+      }
+      .meta-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.35rem;
+      }
+      .sep { display: none; }
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 14mm 15mm;
+      }
+      body {
+        background: #FFFFFF !important;
+        color: #111111 !important;
+        padding: 0 !important;
+        font-family: Arial, Helvetica, sans-serif !important;
+        font-size: 9.8pt;
+        line-height: 1.45;
+      }
+      .actions, .ats-note, .resume-eyebrow {
+        display: none !important;
+      }
+      .wrap { max-width: none; }
+      .sheet {
+        background: #FFFFFF !important;
+        border: none !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+      }
+      .resume-header {
+        border-bottom: 1px solid #222222;
+        padding-bottom: 10pt;
+        margin-bottom: 14pt;
+      }
+      h1 { color: #111111 !important; font-size: 20pt; letter-spacing: 0; }
+      .role-line { color: #333333 !important; font-size: 10.5pt; margin-bottom: 6pt; }
+      .meta-row { color: #333333 !important; font-family: Arial, Helvetica, sans-serif; font-size: 9.2pt; }
+      .meta-row a { color: #111111 !important; border-bottom: none !important; }
+      .sep { color: #777777 !important; }
+      h2 {
+        color: #111111 !important;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 10.2pt;
+        font-weight: 700;
+        border-bottom: 1px solid #CCCCCC;
+        margin-bottom: 8pt;
+        padding-bottom: 3pt;
+      }
+      section { margin-bottom: 13pt; }
+      .summary-text, .bullet-list, .skill-group-items, .entry-sub { color: #222222 !important; font-size: 9.5pt; }
+      .entry, .skill-group {
+        border-bottom: none !important;
+        padding-bottom: 0;
+        margin-bottom: 9pt;
+      }
+      .entry-title, .skill-group-title { color: #111111 !important; font-size: 10pt; }
+      .entry-role { color: #222222 !important; font-weight: 400; }
+      .entry-date, .entry-label { color: #444444 !important; font-family: Arial, Helvetica, sans-serif; font-size: 9pt; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="actions">
+      <a class="btn" href="../index.html">← Back to Portfolio</a>
+      <div class="actions-right">
+        <a class="btn btn-primary" href="Muralitharan-Ramasamy-Resume-ATS.pdf" download="Muralitharan-Ramasamy-Resume-ATS.pdf">Download ATS PDF ↓</a>
+        <button type="button" class="btn" onclick="window.print()">Print Preview</button>
+      </div>
+    </div>
+
+    <main class="sheet">
+      <header class="resume-header">
+        <span class="resume-eyebrow">Curriculum Vitae · Portfolio Preview</span>
+        <h1>Muralitharan Ramasamy</h1>
+        <p class="role-line">UI/UX Designer | SaaS &amp; Product Design | AI-Assisted Experiences</p>
+        <div class="meta-row">
+          <span>Erode, Tamil Nadu, India</span>
+          <span class="sep" aria-hidden="true">·</span>
+          <a href="mailto:muralitharanramasamy2@gmail.com">muralitharanramasamy2@gmail.com</a>
+          <span class="sep" aria-hidden="true">·</span>
+          <a href="https://www.linkedin.com/in/muralitharan-r-477837295" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <span class="sep" aria-hidden="true">·</span>
+          <a href="https://www.behance.net/muralitharanr" target="_blank" rel="noopener noreferrer">Behance</a>
+        </div>
+      </header>
+
+      <section aria-labelledby="summary-heading">
+        <h2 id="summary-heading">Professional Summary</h2>
+        <p class="summary-text">UI/UX Designer with over 2 years of experience working on web-based products across AI, travel technology, HR management and property management. Experienced in designing user interfaces, booking flows, SaaS dashboards and operational workflows. Interested in simplifying complex user journeys and exploring AI-assisted design workflows and emerging product development tools.</p>
+      </section>
+
+      <section aria-labelledby="experience-heading">
+        <h2 id="experience-heading">Experience</h2>
+
+        <article class="entry">
+          <div class="entry-head">
+            <h3 class="entry-title">PyOlliv <span class="entry-role">— UI/UX Designer</span></h3>
+            <span class="entry-date">December 2025 – Present</span>
+          </div>
+          <p class="entry-label">Projects and Work Areas</p>
+          <ul class="bullet-list">
+            <li>Property Management System (PMS)</li>
+            <li>Bus Booking Web Application</li>
+            <li>Flight Booking Web Application</li>
+            <li>HR Management System</li>
+            <li>Booking Control</li>
+            <li>Admin Panel</li>
+            <li>Corporate Management</li>
+          </ul>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <h3 class="entry-title">Tectra Technologies <span class="entry-role">— UI/UX Designer</span></h3>
+            <span class="entry-date">August 2025 – November 2025</span>
+          </div>
+          <p class="entry-label">Projects and Work Areas</p>
+          <ul class="bullet-list">
+            <li>CarbonLab Systems</li>
+            <li>Mothrly</li>
+          </ul>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <h3 class="entry-title">Clar Technologies <span class="entry-role">— UI/UX Designer</span></h3>
+            <span class="entry-date">October 2024 – August 2025</span>
+          </div>
+          <p class="entry-label">Projects and Work Areas</p>
+          <ul class="bullet-list">
+            <li>AI Annotation Tool Redesign</li>
+            <li>AI Healthcare Platform</li>
+          </ul>
+        </article>
+      </section>
+
+      <section aria-labelledby="education-heading">
+        <h2 id="education-heading">Education</h2>
+
+        <article class="entry">
+          <div class="entry-head">
+            <h3 class="entry-title">B.E. – Computer Science and Engineering</h3>
+            <span class="entry-date">April 2023</span>
+          </div>
+          <p class="entry-sub">Excel Engineering College, Tamil Nadu · CGPA: 7.0 / 10</p>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <h3 class="entry-title">UI/UX Design Course</h3>
+            <span class="entry-date">September 2023 – February 2024</span>
+          </div>
+          <p class="entry-sub">Fortune Innovative, Perundurai</p>
+        </article>
+      </section>
+
+      <section aria-labelledby="skills-heading">
+        <h2 id="skills-heading">Skills</h2>
+
+        <div class="skill-group">
+          <h3 class="skill-group-title">Design Tools</h3>
+          <p class="skill-group-items">Figma · Adobe XD · Canva</p>
+        </div>
+
+        <div class="skill-group">
+          <h3 class="skill-group-title">UI Design</h3>
+          <p class="skill-group-items">High-Fidelity UI Design · Visual Hierarchy · Layout Design · Typography · Responsive Design · Design Systems</p>
+        </div>
+
+        <div class="skill-group">
+          <h3 class="skill-group-title">UX Design</h3>
+          <p class="skill-group-items">Wireframing · User Flows · User Journey Mapping · Prototyping · Information Architecture · Interaction Design</p>
+        </div>
+
+        <div class="skill-group">
+          <h3 class="skill-group-title">Product Design</h3>
+          <p class="skill-group-items">SaaS Interfaces · Dashboard Design · Booking Flows · Operational Workflows · Edge-Case Thinking · User-Centred Problem Solving</p>
+        </div>
+
+        <div class="skill-group">
+          <h3 class="skill-group-title">AI-Powered Design &amp; Tools</h3>
+          <p class="skill-group-items">ChatGPT · Claude · Gemini · Figma AI · AI-Assisted UX Ideation · Prompt Engineering · AI-Powered Research · Design Workflow Automation</p>
+        </div>
+
+        <div class="skill-group">
+          <h3 class="skill-group-title">Vibe Coding &amp; AI Development Tools</h3>
+          <p class="skill-group-items">AI-Assisted App Building · Vibe Coding · Prompt-Based Development · AI-Generated UI Prototyping · Design-to-Code Exploration</p>
+        </div>
+      </section>
+    </main>
+
+    <p class="ats-note">Download the clean single-column, text-first ATS PDF above for job applications.</p>
+  </div>
+</body>
+</html>
