@@ -757,11 +757,11 @@ window.PORTFOLIO_DATA = {
       title: "HR Management System",
       company: "PyOlliv",
       domain: "HR Technology",
-      category: "Enterprise HR SaaS",
-      platform: "Web application",
-      depth: "Short project",
+      category: "Web App & Attendance",
+      platform: "Web Application + Employee Attendance Application",
+      depth: "Full case study",
       role: "UI/UX Designer",
-      ownership: "Contributed to",
+      ownership: "Contributed to UI/UX Design",
       layout: "standard",
       filters: ["SaaS", "Enterprise"],
       pills: ["PyOlliv", "HR Tech"],
@@ -769,16 +769,170 @@ window.PORTFOLIO_DATA = {
       thumbnail: "assets/thumb-hr-management.jpg",
       thumbnailAlt: "3D stylized diorama representing HR Management System",
       isPlaceholderImage: true,
+      verifiedContent: true,
       summary:
-        "Web-based HR dashboard focused on clear presentation of employee directories, profiles, attendance snapshots and leave overview workflows.",
-      draftNote:
-        "The preview below is an illustrative placeholder UI mockup. Do not claim payroll, attendance, leave, or recruitment modules unless confirmed as part of your actual work.",
+        "A web-based HR Management System designed to simplify office visitor registration, employee attendance tracking and HR-related operational workflows.",
       overview:
-        "Contributed to the UI/UX design of a web-based HR management system, focusing on clear presentation of employee and HR-related information.",
-      sections: [
-        { label: "Scope & Confirmed Modules", body: ["[TO CONFIRM: Replace with exact HR modules you worked on.]"] },
-        { label: "UI Screens", screenSlots: [{ title: "HR Dashboard Slot", desc: "Replace with redacted HR table or overview screen." }, { title: "Workflow Slot", desc: "Replace with confirmed employee workflow screen." }] },
-        { label: "Learnings", body: ["[TO CONFIRM: Share takeaways on structuring operational employee data cleanly.]"] }
+        "A web-based HR Management System developed in multiple phases—starting with a QR-based visitor registration experience and expanding into employee attendance management.",
+      purposeParagraphs: [
+        "The goal of the HR Management System was to simplify internal office administration and improve the way visitor and employee information was managed.",
+        "For visitor management, the existing need was to maintain a proper record of people entering the office, identify visitors, understand their purpose of visit and help HR coordinate meetings with the concerned employees.",
+        "For employee management, the system was planned to simplify attendance tracking through a dedicated employee attendance application.",
+        "The overall objective was to move towards a more organised digital process for visitor registration and employee-related HR operations."
+      ],
+      keyObjectives: [
+        "Maintain a digital record of office visitors.",
+        "Identify visitors and understand their purpose of visit.",
+        "Improve visibility over people entering the workplace.",
+        "Help HR coordinate meetings with visitors.",
+        "Verify visitor mobile numbers through OTP authentication.",
+        "Reduce manual visitor registration and record-keeping.",
+        "Simplify employee attendance marking."
+      ],
+      phases: [
+        {
+          code: "Phase 01",
+          title: "Visitor Management",
+          summary: "QR-based digital visitor registration, OTP mobile verification and HR portal visibility.",
+          status: "Completed",
+          isPlanned: false
+        },
+        {
+          code: "Phase 02",
+          title: "Employee Attendance Management",
+          summary: "Dedicated employee attendance application for work-time login, marking and HR access.",
+          status: "Completed",
+          isPlanned: false
+        },
+        {
+          code: "Phase 03",
+          title: "Holiday Calendar, Payslip & Additional HR Features",
+          summary: "Planned expansion covering company holidays, digital payslips and additional HR workflows.",
+          status: "Planned",
+          isPlanned: true
+        }
+      ],
+      visitorParagraphs: [
+        "The first phase focused on replacing manual visitor information collection with a QR-based digital registration process.",
+        "Visitors arriving at the office could scan a QR code and submit their information through a registration form.",
+        "The collected information became available in the HR Management Portal, allowing the HR team to review visitor details and coordinate meetings."
+      ],
+      visitorReasons: [
+        { label: "01", text: "Who is visiting the office." },
+        { label: "02", text: "Whom the visitor intends to meet." },
+        { label: "03", text: "What the purpose of the visit is." },
+        { label: "04", text: "How to contact the visitor when required." }
+      ],
+      visitorFlow: [
+        {
+          step: "01",
+          title: "Scan QR Code",
+          text: "The visitor arrives at the office and scans the displayed QR code using their mobile phone."
+        },
+        {
+          step: "02",
+          title: "Enter Visitor Details",
+          text: "The visitor is redirected to the registration form and provides the required information:",
+          fields: ["Full Name", "Address", "Mobile Number", "Purpose of Visit", "Visitor Photograph Upload"]
+        },
+        {
+          step: "03",
+          title: "Submit Registration Details",
+          text: "After completing the required fields, the visitor submits the registration form."
+        },
+        {
+          step: "04",
+          title: "OTP Verification",
+          text: "An OTP is sent to the visitor's registered mobile number. The visitor enters the OTP to verify their mobile number and complete the registration process.",
+          highlight: true
+        },
+        {
+          step: "05",
+          title: "HR Portal",
+          text: "After successful OTP verification, the submitted visitor information becomes available in the HR Management Portal."
+        },
+        {
+          step: "06",
+          title: "Meeting Coordination",
+          text: "The HR team reviews the visitor information and arranges the meeting with the concerned person."
+        }
+      ],
+      visitorUxFocus: [
+        "Simplifying the visitor registration process.",
+        "Making form completion straightforward.",
+        "Organising visitor information into structured fields.",
+        "Supporting mobile number verification through OTP.",
+        "Making submitted visitor details accessible to HR.",
+        "Connecting visitor registration with HR meeting coordination."
+      ],
+      attendanceParagraphs: [
+        "The second phase introduced an employee attendance management experience through a dedicated attendance application.",
+        "Employees use the attendance application to log in during their working hours, and their attendance is marked through the application.",
+        "The attendance information is made available for HR-related operations."
+      ],
+      attendanceFeatures: [
+        "Employee login through the attendance application.",
+        "Work-time attendance marking.",
+        "Attendance information accessible for HR operations."
+      ],
+      attendanceUxFocus: [
+        "Creating a straightforward employee login experience.",
+        "Keeping the attendance marking process simple.",
+        "Designing a clear employee-facing application experience.",
+        "Making attendance-related information accessible for HR operations."
+      ],
+      plannedFeatures: [
+        {
+          title: "Holiday Calendar Management",
+          bullets: [
+            "Display company holidays.",
+            "Provide employees with access to holiday information."
+          ]
+        },
+        {
+          title: "Employee Payslip Management",
+          bullets: [
+            "Allow employees to access their payslips.",
+            "Organise salary-related documents digitally."
+          ]
+        },
+        {
+          title: "Additional HR Features",
+          bullets: [
+            "Further employee-related management capabilities.",
+            "Additional HR operational features."
+          ]
+        }
+      ],
+      contributions: [
+        "Contributing to the visitor registration interface.",
+        "Designing structured visitor information collection forms.",
+        "Working on the OTP verification experience.",
+        "Contributing to the HR portal experience for accessing visitor information.",
+        "Contributing to employee attendance management interfaces.",
+        "Considering usability and clarity across visitor and employee-facing workflows."
+      ],
+      learnings: [
+        {
+          title: "Designing Multi-User Workflows",
+          text: "Understanding how visitors, employees and HR staff interact with different parts of the system."
+        },
+        {
+          title: "Form Design & Information Structure",
+          text: "Learning how to organise visitor information into clear and easy-to-complete forms."
+        },
+        {
+          title: "Verification Experience",
+          text: "Understanding the importance of OTP verification within a visitor registration journey."
+        },
+        {
+          title: "Operational Workflow Design",
+          text: "Learning how to connect visitor registration with internal HR meeting coordination."
+        },
+        {
+          title: "Phased Product Development",
+          text: "Understanding how a product can expand progressively by introducing new modules across different development phases."
+        }
       ]
     }
   ]

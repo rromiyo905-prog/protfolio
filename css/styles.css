@@ -2419,6 +2419,337 @@ body:not([data-page="home"]) main {
   }
 }
 
+/* HR Management System Case Study — Editorial Champagne-Gold Accents */
+.hr-accent {
+  color: #E8D5A3 !important;
+}
+
+.hr-subhead {
+  font-size: clamp(1.18rem, 1.75vw, 1.42rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+  margin-top: 0.75rem;
+}
+
+.hr-subblock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-top: 0.85rem;
+}
+
+.hr-subblock-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.phase-badge.is-planned-amber {
+  background: rgba(232, 213, 163, 0.12);
+  border: 1px solid rgba(232, 213, 163, 0.42);
+  color: #E8D5A3;
+}
+
+.hr-timeline-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 0.35rem;
+}
+
+.hr-phase-tile {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--bg-elevated);
+  padding: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  transition: border-color 260ms var(--ease), transform 260ms var(--ease);
+}
+
+.hr-phase-tile.is-completed {
+  border-color: rgba(110, 212, 160, 0.22);
+}
+
+.hr-phase-tile.is-planned {
+  border-style: dashed;
+  border-color: rgba(232, 213, 163, 0.32);
+  background: #141310;
+}
+
+.hr-phase-tile:hover {
+  transform: translateY(-2px);
+}
+
+.hr-phase-tile-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.hr-phase-tile-title {
+  font-size: 1.05rem;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: #FFFFFF;
+}
+
+.hr-phase-tile p {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.hr-phase-card {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.hr-why-box {
+  margin-top: 0.55rem;
+  padding: 1.35rem;
+  border: 1px solid rgba(232, 213, 163, 0.18);
+  border-radius: var(--radius-card);
+  background: rgba(232, 213, 163, 0.035);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.hr-why-lead {
+  font-size: 0.94rem;
+  line-height: 1.58;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.hr-reasons-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-top: 0.25rem;
+}
+
+.hr-reason-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(17, 17, 17, 0.62);
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.hr-flow-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.95rem;
+}
+
+.hr-flow-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--bg-elevated);
+  padding: 1.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  transition: border-color 240ms var(--ease), transform 240ms var(--ease);
+}
+
+.hr-flow-card:hover {
+  border-color: rgba(232, 213, 163, 0.34);
+  transform: translateY(-2px);
+}
+
+.hr-flow-card.is-highlight {
+  border-color: rgba(232, 213, 163, 0.38);
+  background: linear-gradient(160deg, rgba(232, 213, 163, 0.08) 0%, #151412 65%);
+}
+
+.hr-flow-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.hr-flow-step {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #E8D5A3;
+}
+
+.hr-otp-pill {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid rgba(232, 213, 163, 0.38);
+  color: #E8D5A3;
+  background: rgba(232, 213, 163, 0.08);
+}
+
+.hr-flow-card h3 {
+  font-size: 1.03rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: #FFFFFF;
+}
+
+.hr-flow-card p {
+  font-size: 0.9rem;
+  line-height: 1.54;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.hr-field-pills {
+  list-style: none;
+  padding: 0;
+  margin: 0.35rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.hr-field-pills li {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.8);
+  padding: 0.25rem 0.58rem;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.hr-slots-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+.hr-dual-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 0.45rem;
+}
+
+.hr-mini-panel {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: rgba(17, 17, 17, 0.55);
+  padding: 1.25rem;
+}
+
+.hr-planned-card {
+  border-color: rgba(232, 213, 163, 0.32);
+  background: linear-gradient(155deg, rgba(232, 213, 163, 0.05) 0%, #141310 62%);
+}
+
+.hr-planned-note {
+  font-size: 0.96rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.75);
+  max-width: 70ch;
+}
+
+.hr-planned-item {
+  border: 1px dashed rgba(232, 213, 163, 0.26);
+  border-radius: var(--radius-card);
+  background: rgba(17, 17, 17, 0.52);
+  padding: 1.2rem;
+}
+
+.hr-planned-item h4 {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #FFFFFF;
+}
+
+.hr-progress-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.hr-progress-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.15rem 1.35rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--bg-elevated);
+}
+
+.hr-progress-row.is-planned {
+  border-style: dashed;
+  border-color: rgba(232, 213, 163, 0.32);
+  background: #141310;
+}
+
+.hr-progress-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1rem;
+}
+
+.hr-progress-name {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #FFFFFF;
+}
+
+@media (max-width: 1024px) {
+  .hr-timeline-grid,
+  .hr-slots-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hr-timeline-grid .hr-phase-tile:last-child:nth-child(odd),
+  .hr-timeline-grid .hr-planned-item:last-child:nth-child(odd),
+  .hr-slots-grid .screen-slot:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  .hr-flow-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .hr-timeline-grid,
+  .hr-flow-grid,
+  .hr-slots-grid,
+  .hr-reasons-grid,
+  .hr-dual-grid {
+    grid-template-columns: 1fr;
+  }
+  .hr-timeline-grid .hr-phase-tile:last-child:nth-child(odd),
+  .hr-timeline-grid .hr-planned-item:last-child:nth-child(odd),
+  .hr-slots-grid .screen-slot:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+  .hr-progress-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
 /* ==========================================================================
    Scroll-Driven Interactive Experience Showcase (Connected-Node Diagram)
    Inspired by uploaded reference, adapted seamlessly to #111111 dark theme

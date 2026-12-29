@@ -1433,6 +1433,278 @@
       `;
     }
 
+    let hrBlocks = "";
+    if (project.slug === "hr-management") {
+      hrBlocks = `
+        <section class="cs-section reveal">
+          <div class="cs-section-aside">
+            <span class="cs-section-num">${num()}</span>
+            <h2 class="cs-section-title">Project Purpose</h2>
+          </div>
+          <div class="cs-text is-full">
+            <span class="eyebrow" style="color:#E8D5A3;">Why We Built This System</span>
+            ${project.purposeParagraphs.map((para) => `<p>${esc(para)}</p>`).join("")}
+            <h3 class="hr-subhead">Key Objectives</h3>
+            <ul class="contrib-grid">
+              ${project.keyObjectives
+                .map((item, i) => `<li><span class="contrib-num hr-accent">${String(i + 1).padStart(2, "0")}</span><span>${esc(item)}</span></li>`)
+                .join("")}
+            </ul>
+          </div>
+        </section>
+
+        <section class="cs-section reveal">
+          <div class="cs-section-aside">
+            <span class="cs-section-num">${num()}</span>
+            <h2 class="cs-section-title">Development Phases</h2>
+          </div>
+          <div class="cs-text is-full">
+            <p>The HR Management System was developed progressively across three planned phases—clearly separating completed modules from upcoming enhancements.</p>
+            <div class="hr-timeline-grid">
+              ${project.phases
+                .map(
+                  (ph, i) => `
+                  <article class="hr-phase-tile ${ph.isPlanned ? "is-planned" : "is-completed"} reveal" style="transition-delay:${i * 75}ms;">
+                    <div class="hr-phase-tile-head">
+                      <span class="mono-sm hr-accent">${esc(ph.code)}</span>
+                      <span class="phase-badge ${ph.isPlanned ? "is-planned-amber" : "is-done"}">${esc(ph.status)}</span>
+                    </div>
+                    <h3 class="hr-phase-tile-title">${esc(ph.title)}</h3>
+                    <p>${esc(ph.summary)}</p>
+                  </article>
+                `
+                )
+                .join("")}
+            </div>
+          </div>
+        </section>
+
+        <section class="cs-section reveal">
+          <div class="cs-section-aside">
+            <span class="cs-section-num">${num()}</span>
+            <h2 class="cs-section-title">Phase 01 — Visitor Management</h2>
+          </div>
+          <div class="cs-text is-full">
+            <div class="phase-card hr-phase-card">
+              <div class="phase-head">
+                <span class="eyebrow hr-accent">Phase 01 · QR-Based Registration</span>
+                <span class="phase-badge is-done">Completed</span>
+              </div>
+              <h3 class="phase-title">Digitising the Office Visitor Registration Process</h3>
+              <div class="phase-body">
+                ${project.visitorParagraphs.map((para) => `<p>${esc(para)}</p>`).join("")}
+              </div>
+
+              <div class="hr-why-box">
+                <span class="eyebrow" style="color:#E8D5A3;">Why Visitor Information Is Collected</span>
+                <p class="hr-why-lead">Maintaining digital visitor records supports visitor identification, improves workplace security, and helps HR coordinate meetings efficiently.</p>
+                <div class="hr-reasons-grid">
+                  ${project.visitorReasons
+                    .map((r) => `<div class="hr-reason-item"><span class="contrib-num hr-accent">${esc(r.label)}</span><span>${esc(r.text)}</span></div>`)
+                    .join("")}
+                </div>
+              </div>
+            </div>
+
+            <div class="hr-subblock">
+              <div class="hr-subblock-head">
+                <span class="eyebrow hr-accent">User Journey</span>
+                <h3 class="hr-subhead" style="margin-top:0.25rem;">Visitor Registration Flow</h3>
+              </div>
+              <div class="hr-flow-grid">
+                ${project.visitorFlow
+                  .map(
+                    (st, i) => `
+                    <article class="hr-flow-card ${st.highlight ? "is-highlight" : ""} reveal" style="transition-delay:${i * 65}ms;">
+                      <div class="hr-flow-top">
+                        <span class="hr-flow-step">Step ${esc(st.step)}</span>
+                        ${st.highlight ? `<span class="hr-otp-pill">Verification</span>` : ""}
+                      </div>
+                      <h3>${esc(st.title)}</h3>
+                      <p>${esc(st.text)}</p>
+                      ${
+                        st.fields
+                          ? `<ul class="hr-field-pills">${st.fields.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>`
+                          : ""
+                      }
+                    </article>
+                  `
+                  )
+                  .join("")}
+              </div>
+            </div>
+
+            <div class="hr-subblock">
+              <h3 class="hr-subhead">UX Design Focus</h3>
+              <ul class="contrib-grid">
+                ${project.visitorUxFocus
+                  .map((item, i) => `<li><span class="contrib-num hr-accent">${String(i + 1).padStart(2, "0")}</span><span>${esc(item)}</span></li>`)
+                  .join("")}
+              </ul>
+            </div>
+
+            <div class="hr-slots-grid">
+              <div class="screen-slot">
+                <span class="confirm-tag">Screenshot Slot</span>
+                <h3>Visitor Registration Form</h3>
+                <p>Replace with your actual QR visitor registration form screen showing full name, address, mobile number, purpose and photo upload.</p>
+              </div>
+              <div class="screen-slot">
+                <span class="confirm-tag">Screenshot Slot</span>
+                <h3>OTP Verification Screen</h3>
+                <p>Replace with your actual mobile number OTP verification interface.</p>
+              </div>
+              <div class="screen-slot">
+                <span class="confirm-tag">Screenshot Slot</span>
+                <h3>HR Portal Visitor View</h3>
+                <p>Replace with your actual HR Management Portal screen showing submitted visitor details for meeting coordination.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="cs-section reveal">
+          <div class="cs-section-aside">
+            <span class="cs-section-num">${num()}</span>
+            <h2 class="cs-section-title">Phase 02 — Employee Attendance</h2>
+          </div>
+          <div class="cs-text is-full">
+            <div class="phase-card hr-phase-card">
+              <div class="phase-head">
+                <span class="eyebrow hr-accent">Phase 02 · Attendance Application</span>
+                <span class="phase-badge is-done">Completed</span>
+              </div>
+              <h3 class="phase-title">Simplifying Employee Attendance Tracking</h3>
+              <div class="phase-body">
+                ${project.attendanceParagraphs.map((para) => `<p>${esc(para)}</p>`).join("")}
+              </div>
+
+              <div class="hr-dual-grid">
+                <div class="hr-mini-panel">
+                  <span class="eyebrow" style="color:#E8D5A3;">Key Functionality</span>
+                  <ul class="cs-bullets" style="margin-top:0.55rem;">
+                    ${project.attendanceFeatures.map((f) => `<li>${esc(f)}</li>`).join("")}
+                  </ul>
+                </div>
+                <div class="hr-mini-panel">
+                  <span class="eyebrow" style="color:#E8D5A3;">UX Design Focus</span>
+                  <ul class="cs-bullets" style="margin-top:0.55rem;">
+                    ${project.attendanceUxFocus.map((f) => `<li>${esc(f)}</li>`).join("")}
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="screen-slots" style="margin-top:0.25rem;">
+              <div class="screen-slot">
+                <span class="confirm-tag">Screenshot Slot</span>
+                <h3>Employee Login Screen</h3>
+                <p>Replace with your actual employee attendance application login interface.</p>
+              </div>
+              <div class="screen-slot">
+                <span class="confirm-tag">Screenshot Slot</span>
+                <h3>Attendance Marking Screen</h3>
+                <p>Replace with your actual work-time attendance marking view.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="cs-section reveal">
+          <div class="cs-section-aside">
+            <span class="cs-section-num">${num()}</span>
+            <h2 class="cs-section-title">Phase 03 — Planned Enhancements</h2>
+          </div>
+          <div class="cs-text is-full">
+            <div class="phase-card is-planned hr-planned-card">
+              <div class="phase-head">
+                <span class="eyebrow" style="color:#E8D5A3;">Phase 03 · Future Roadmap</span>
+                <span class="phase-badge is-planned-amber">Planned</span>
+              </div>
+              <h3 class="phase-title">Expanding the HR Management Experience</h3>
+              <p class="hr-planned-note">The third phase is planned to expand the platform with additional employee management and HR administration capabilities. These enhancements are planned and have not yet been implemented.</p>
+              <div class="hr-timeline-grid" style="margin-top:0.35rem;">
+                ${project.plannedFeatures
+                  .map(
+                    (pf) => `
+                    <article class="hr-planned-item">
+                      <h4>${esc(pf.title)}</h4>
+                      <ul class="cs-bullets" style="margin-top:0.45rem;">
+                        ${pf.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}
+                      </ul>
+                    </article>
+                  `
+                  )
+                  .join("")}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="cs-section reveal">
+          <div class="cs-section-aside">
+            <span class="cs-section-num">${num()}</span>
+            <h2 class="cs-section-title">My Contributions</h2>
+          </div>
+          <div class="cs-text is-full">
+            <p>As a UI/UX Designer, I contributed to the design of the HR Management System across its visitor management and attendance management experiences.</p>
+            <ul class="contrib-grid">
+              ${project.contributions
+                .map((item, i) => `<li><span class="contrib-num hr-accent">${String(i + 1).padStart(2, "0")}</span><span>${esc(item)}</span></li>`)
+                .join("")}
+            </ul>
+          </div>
+        </section>
+
+        <section class="cs-section reveal">
+          <div class="cs-section-aside">
+            <span class="cs-section-num">${num()}</span>
+            <h2 class="cs-section-title">Key Learnings</h2>
+          </div>
+          <div class="cs-text is-full">
+            <p>Working on this project helped me understand how to design interfaces for different user groups within one operational product.</p>
+            <div class="learnings-grid">
+              ${project.learnings
+                .map(
+                  (lr, i) => `
+                  <article class="learning-card">
+                    <span class="mono-sm hr-accent">${String(i + 1).padStart(2, "0")}</span>
+                    <h3>${esc(lr.title)}</h3>
+                    <p>${esc(lr.text)}</p>
+                  </article>
+                `
+                )
+                .join("")}
+            </div>
+          </div>
+        </section>
+
+        <section class="cs-section reveal">
+          <div class="cs-section-aside">
+            <span class="cs-section-num">${num()}</span>
+            <h2 class="cs-section-title">Project Progress Overview</h2>
+          </div>
+          <div class="cs-text is-full">
+            <div class="hr-progress-summary">
+              ${project.phases
+                .map(
+                  (ph) => `
+                  <div class="hr-progress-row ${ph.isPlanned ? "is-planned" : ""}">
+                    <div class="hr-progress-meta">
+                      <span class="mono-sm hr-accent">${esc(ph.code)}</span>
+                      <span class="hr-progress-name">${esc(ph.title)}</span>
+                    </div>
+                    <span class="phase-badge ${ph.isPlanned ? "is-planned-amber" : "is-done"}">${esc(ph.status)}</span>
+                  </div>
+                `
+                )
+                .join("")}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
     const sectionsHtml = (project.sections || [])
       .map(
         (sec) => `
@@ -1515,6 +1787,7 @@
           ${aiAnnotationBlocks}
           ${busBlocks}
           ${flightBlocks}
+          ${hrBlocks}
           ${sectionsHtml}
         </div>
 
